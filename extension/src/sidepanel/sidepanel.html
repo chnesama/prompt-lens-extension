@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>词镜 · Prompt Lens</title>
+  <script src="../shared/theme-preload.js"></script>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <!-- Compact editorial header (~48px) -->
+    <header class="topbar">
+      <div class="brand" aria-label="Prompt Lens · 词镜">
+        <span class="brand-main">Prompt</span>
+        <span class="brand-script" aria-hidden="true">lens</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn compact-btn" id="langQuickBtn" title="切换反推输出语言（英文 / 中文）">EN</button>
+        <button type="button" class="pill-btn icon-btn" id="themeQuickBtn" title="切换外观主题：浅色 / 深色 / 跟随系统" aria-label="切换外观主题"></button>
+        <button type="button" class="pill-btn" id="pickLocalBtn" title="从电脑选择图片">选图</button>
+        <button type="button" class="pill-btn" id="settingsBtn" title="配置 API 密钥、语言与主题">设置</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden>
+    </header>
+
+    <main class="main">
+      <!-- Setup notice when no API key is configured -->
+      <section class="setup-banner" id="setupBanner" hidden>
+        <div class="setup-banner-text">
+          <strong>尚未配置视觉模型密钥</strong>
+          <span>请先在设置页填写 Gemini、OpenAI 或中转站 API 密钥。</span>
+        </div>
+        <button type="button" class="dark-mini-btn" id="goSetupBtn">去配置</button>
+      </section>
+
+      <!-- Empty state before any image is selected -->
+      <section class="empty-stage" id="emptyStage">
+        <div class="empty-drop-card" id="emptyDropCard">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <p class="empty-title">在网页图片上右键「反推提示词」</p>
+          <p class="empty-sub">也可以直接拖入图片、按 ⌘V / Ctrl+V 粘贴截图，或点下方选图</p>
+          <button type="button" class="outline-btn" id="emptyPickBtn">选择本地图片</button>
+        </div>
+      </section>
+
+      <!-- Image preview section -->
+      <figure class="photo-block" id="photoBlock" hidden>
+        <div class="photo-stage" id="photoStage">
+          <button type="button" class="photo-zoom-btn" id="photoZoomBtn" title="点击放大查看原图细节">
+            <img id="previewImg" alt="当前待反推的图片">
+          </button>
+        </div>
+        <figcaption class="photo-caption">
+          <span class="photo-meta">
+            <span class="source-pill" id="sourcePill">原图</span>
+            <span class="size-text" id="sizeText"></span>
+            <span class="ratio-pill" id="ratioPill" hidden></span>
+          </span>
+          <button type="button" class="link-btn" id="clearPhotoBtn">清空</button>
+        </figcaption>
+      </figure>
+
+      <!-- Small image warning (non-blocking) -->
+      <div class="warn-banner" id="smallImageBanner" role="status" hidden>
+        <span id="smallImageText"></span>
+      </div>
+
+      <!-- Contextual info banner (cache degradation / language switch hint / gentle non-destructive notice) -->
+      <div class="info-banner" id="infoBanner" role="status" hidden>
+        <span id="infoBannerText"></span>
+      </div>
+
+      <!-- Compact single-row controls: model + focus + re-analyze -->
+      <section class="controls-bar" aria-label="反推参数">
+        <label class="ctrl-field ctrl-model">
+          <span class="sr-only">视觉模型</span>
+          <select id="modelSelect" aria-label="视觉模型"></select>
+        </label>
+        <label class="ctrl-field ctrl-focus">
+          <span class="sr-only">观察重点</span>
+          <select id="focusSelect" aria-label="观察重点"></select>
+        </label>
+        <button type="button" class="reanalyze-btn" id="reanalyzeBtn" disabled title="使用当前模型、观察重点与输出语言重新分析">分析</button>
+      </section>
+
+      <!-- Loading / progress card -->
+      <section class="status-card" id="loadingCard" aria-live="polite" hidden>
+        <div class="loading-row">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="loading-text" id="loadingText">正在准备图片…</span>
+        </div>
+        <button type="button" class="cancel-btn" id="cancelBtn">取消</button>
+      </section>
+
+      <!-- Error card -->
+      <section class="error-card" id="errorCard" role="alert" hidden>
+        <p class="error-title" id="errorTitle">反推失败</p>
+        <p class="error-msg" id="errorMsg"></p>
+        <details class="error-attempts" id="errorAttemptsBox" hidden>
+          <summary>查看取图降级记录</summary>
+          <ul id="errorAttemptsList"></ul>
+        </details>
+        <div class="error-actions">
+          <button type="button" class="dark-mini-btn" id="retryBtn">重试</button>
+          <button type="button" class="outline-mini-btn" id="errorSettingsBtn" hidden>检查设置</button>
+        </div>
+      </section>
+
+      <!-- Output card: editable Prompt + readonly formatted JSON -->
+      <section class="output-card" id="outputCard" aria-label="反推结果" hidden>
+        <div class="tabs-bar" role="tablist" aria-label="输出格式">
+          <div class="tabs-group">
+            <button type="button" role="tab" id="tabPrompt" aria-controls="panelPrompt" aria-selected="true">生图提示词</button>
+            <button type="button" role="tab" id="tabJson" tabindex="-1" aria-controls="panelJson" aria-selected="false">完整 JSON</button>
+          </div>
+          <button type="button" class="link-btn" id="resetEditBtn" hidden>恢复原文</button>
+        </div>
+
+        <div class="partial-notice" id="partialNotice" hidden></div>
+
+        <div class="output-body">
+          <div id="panelPrompt" role="tabpanel" aria-labelledby="tabPrompt">
+            <textarea id="promptEditor" spellcheck="false" aria-label="生图提示词（可直接修改后再复制）"></textarea>
+          </div>
+          <div id="panelJson" role="tabpanel" aria-labelledby="tabJson" hidden>
+            <p class="json-sync-note" id="jsonSyncNote" hidden>已将上方修改后的提示词同步进 JSON 的 prompt 字段（其他结构字段未自动改动）。</p>
+            <pre id="jsonViewer"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible uncertain points -->
+      <details class="uncertain-box" id="uncertainBox" hidden>
+        <summary id="uncertainSummary">可能不准的地方</summary>
+        <ul id="uncertainList"></ul>
+      </details>
+    </main>
+
+    <!-- Anchored footer -->
+    <footer class="footer">
+      <button type="button" class="copy-btn" id="copyBtn" disabled>复制生图提示词</button>
+      <p class="meta-line" id="metaLine">单图上限 500 万像素 · 保留最近一次记录</p>
+    </footer>
+  </div>
+
+  <!-- Full-panel drag overlay -->
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true" hidden>
+    <div class="drop-overlay-box">松开鼠标即可载入图片并反推</div>
+  </div>
+
+  <!-- Fullscreen lightbox for inspecting image details -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大查看图片" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭放大视图">✕</button>
+    <img id="lightboxImg" alt="放大预览">
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

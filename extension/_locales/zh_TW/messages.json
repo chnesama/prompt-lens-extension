@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "詞鏡 · Prompt Lens",
+    "description": "繁體中文環境下的擴充功能名稱"
+  },
+  "extShortName": {
+    "message": "詞鏡",
+    "description": "繁體中文簡稱"
+  },
+  "extDescription": {
+    "message": "在任意網頁右鍵選中圖片，精準反推中/英文生圖提示詞與結構化 JSON，直接用於 Nano Banana / GPT Image 複刻。",
+    "description": "繁體中文商店簡介"
+  },
+  "actionTitle": {
+    "message": "開啟 詞鏡 · Prompt Lens 圖片反推側欄",
+    "description": "瀏覽器工具列圖示懸停提示"
+  },
+  "contextMenuTitle": {
+    "message": "反推提示詞",
+    "description": "網頁右鍵選單標題"
+  }
+}

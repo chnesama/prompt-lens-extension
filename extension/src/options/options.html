@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>设置 · 词镜 Prompt Lens</title>
+  <script src="../shared/theme-preload.js"></script>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand" aria-label="Prompt Lens · 词镜">
+        <span class="brand-main">Prompt</span>
+        <span class="brand-script" aria-hidden="true">lens</span>
+      </div>
+      <p class="subtitle">配置视觉分析模型的 API 密钥、中转站、输出语言与外观主题。默认仅在本地保留最近一次反推记录，可随时一键清除缓存。</p>
+    </header>
+
+    <main class="sections">
+      <!-- Defaults, Language & Theme -->
+      <section class="card" aria-labelledby="defaultsHeading">
+        <h2 id="defaultsHeading">偏好与外观</h2>
+        <div class="two-col">
+          <label class="field">
+            <span>默认视觉模型</span>
+            <select id="defaultModelSelect"></select>
+          </label>
+          <label class="field">
+            <span>默认观察重点</span>
+            <select id="defaultFocusSelect"></select>
+          </label>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <span>反推提示词语言</span>
+            <div class="segmented" id="languageSegment" role="radiogroup" aria-label="反推提示词语言">
+              <button type="button" class="seg-btn" role="radio" data-lang="en" aria-checked="true">英文 (EN)</button>
+              <button type="button" class="seg-btn" role="radio" data-lang="zh" aria-checked="false">中文</button>
+            </div>
+            <p class="field-tip">选择中文时，生图提示词为中文，完整 JSON 保持英文键名、冒号后的内容为中文（画面原文文字不翻译）。</p>
+          </div>
+
+          <div class="field">
+            <span>外观主题</span>
+            <div class="segmented" id="themeSegment" role="radiogroup" aria-label="外观主题">
+              <button type="button" class="seg-btn" role="radio" data-theme-choice="light" aria-checked="true">浅色</button>
+              <button type="button" class="seg-btn" role="radio" data-theme-choice="dark" aria-checked="false">深色</button>
+              <button type="button" class="seg-btn" role="radio" data-theme-choice="system" aria-checked="false">跟随系统</button>
+            </div>
+            <p class="field-tip">默认为浅色暖纸模式；深色模式采用低眩光暗房炭灰配色，方便与设计软件搭配使用。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gemini Official -->
+      <section class="card" aria-labelledby="geminiHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="geminiHeading">Gemini 官方</h2>
+            <p class="hint">直连 Google AI Studio（<code>generativelanguage.googleapis.com</code>），默认启用高分辨率看图与 JSON Schema。</p>
+          </div>
+          <button type="button" class="test-btn" id="testGeminiBtn">测试连接</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>API 密钥</span>
+            <div class="secret-row">
+              <input type="password" id="geminiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+              <button type="button" class="toggle-secret" data-target="geminiKey">显示</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>可用模型 ID（每行一个，建议用视觉能力最强的型号）</span>
+            <textarea id="geminiModels" rows="4" spellcheck="false" placeholder="gemini-4-carbon"></textarea>
+          </label>
+        </div>
+        <p class="test-status" id="geminiStatus" hidden></p>
+      </section>
+
+      <!-- OpenAI Official -->
+      <section class="card" aria-labelledby="openaiHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="openaiHeading">OpenAI 官方</h2>
+            <p class="hint">使用 Responses API（<code>api.openai.com/v1/responses</code>），启用 <code>detail: high</code> 与严格 JSON Schema。</p>
+          </div>
+          <button type="button" class="test-btn" id="testOpenaiBtn">测试连接</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>API 密钥</span>
+            <div class="secret-row">
+              <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+              <button type="button" class="toggle-secret" data-target="openaiKey">显示</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>可用模型 ID（每行一个）</span>
+            <textarea id="openaiModels" rows="3" spellcheck="false" placeholder="gpt-5.4"></textarea>
+          </label>
+        </div>
+        <p class="test-status" id="openaiStatus" hidden></p>
+      </section>
+
+      <!-- OpenAI-Compatible Relays -->
+      <section class="card" aria-labelledby="relayHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="relayHeading">OpenAI 兼容中转站</h2>
+            <p class="hint">支持配置多个第三方中转站，也可通过中转站调用 Claude / Gemini / GPT 等任意视觉模型。点击「测试连接」会自动识别该中转站支持的结构化输出档位。</p>
+          </div>
+          <button type="button" class="outline-btn" id="addRelayBtn">+ 添加中转站</button>
+        </div>
+
+        <div class="relay-list" id="relayList"></div>
+        <p class="empty-relay" id="emptyRelayNote">尚未添加中转站，点击右上角「+ 添加中转站」即可配置。</p>
+      </section>
+
+      <!-- Cache & Privacy -->
+      <section class="card privacy-card" aria-labelledby="privacyHeading">
+        <h2 id="privacyHeading">缓存与隐私</h2>
+        <ul class="privacy-list">
+          <li>右键选中的图片会在本地检查尺寸（单图不超过 500 万像素），直接从你的浏览器发往所选模型服务商，不经过任何额外服务器。</li>
+          <li>API 密钥仅保存在本机浏览器的 <code>chrome.storage.local</code> 中，不同步到云端账号，卸载扩展即自动清除。</li>
+          <li>分析完成后仅在本地保留<strong>最后一次</strong>反推记录，关闭侧栏再打开不会丢失；发起新反推时自动删除旧记录。</li>
+        </ul>
+        <div class="cache-row">
+          <span class="cache-info" id="cacheInfo">本地缓存状态：正在检测…</span>
+          <div class="danger-actions">
+            <button type="button" class="outline-btn" id="clearCacheBtn">清除所有缓存</button>
+            <button type="button" class="danger-btn" id="clearKeysBtn">清除全部 API 密钥</button>
+          </div>
+        </div>
+        <p class="test-status" id="cacheStatus" hidden></p>
+      </section>
+    </main>
+
+    <footer class="save-bar">
+      <span class="save-msg" id="saveMsg" role="status"></span>
+      <button type="button" class="primary-btn" id="saveBtn">保存设置</button>
+    </footer>
+  </div>
+
+  <template id="relayCardTemplate">
+    <div class="relay-item">
+      <div class="relay-item-head">
+        <strong class="relay-item-title">中转站</strong>
+        <div class="relay-item-actions">
+          <button type="button" class="test-btn relay-test-btn">测试连接</button>
+          <button type="button" class="remove-btn relay-remove-btn">删除</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <label class="field">
+          <span>名称</span>
+          <input type="text" class="relay-name" placeholder="例如：主力中转">
+        </label>
+        <label class="field">
+          <span>Base URL</span>
+          <input type="url" class="relay-url" placeholder="https://api.example.com/v1" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="two-col">
+        <label class="field">
+          <span>API 密钥</span>
+          <div class="secret-row">
+            <input type="password" class="relay-key" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button type="button" class="toggle-secret relay-toggle-key">显示</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>结构化输出能力档位</span>
+          <select class="relay-capability"></select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>模型 ID（每行一个）</span>
+        <textarea class="relay-models" rows="3" spellcheck="false" placeholder="claude-sonnet-5-5&#10;gpt-5.4&#10;gemini-4-carbon"></textarea>
+      </label>
+      <p class="test-status is-warn relay-http-warn" hidden>当前 Base URL 使用明文 HTTP，API 密钥与图片在传输中存在泄露风险，建议改用 HTTPS（仅本机或内网自建服务可忽略）。</p>
+      <p class="test-status relay-status" hidden></p>
+    </div>
+  </template>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

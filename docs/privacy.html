@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>隐私政策 · Privacy Policy — 词镜 · Prompt Lens</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <style>
+    :root {
+      --bg: #fffcf9;
+      --surface: #ffffff;
+      --ink: #171716;
+      --muted: #68655e;
+      --line: #ebe6df;
+      --accent: #4d728f;
+      --code-bg: #f5f1ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171716;
+        --surface: #1f1e1c;
+        --ink: #efede8;
+        --muted: #a19d94;
+        --line: #312f2b;
+        --accent: #8ab2cf;
+        --code-bg: #2a2926;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 22px 72px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    header img {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .lang-nav {
+      margin-bottom: 24px;
+      display: flex;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 15.5px;
+    }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="images/logo.png" alt="Prompt Lens Logo">
+      <div>
+        <h1>词镜 · Prompt Lens — 隐私政策 / Privacy Policy</h1>
+        <p class="meta">生效日期 / Effective Date: 2026-12-05 · 版本 / Version: 1.0.0</p>
+      </div>
+    </header>
+
+    <nav class="lang-nav">
+      <a href="#zh">简体中文</a>
+      <span>·</span>
+      <a href="#en">English</a>
+      <span>·</span>
+      <a href="https://github.com/chnesama/prompt-lens-extension" target="_blank" rel="noopener">GitHub 开源仓库</a>
+    </nav>
+
+    <!-- Simplified Chinese -->
+    <section class="card" id="zh">
+      <h2>隐私政策（简体中文）</h2>
+      <p><strong>词镜 · Prompt Lens</strong> 是一款纯本地运行、开源且无任何开发者后端服务器的浏览器扩展。我们高度重视您的隐私，以下清楚说明本扩展如何处理您的数据与权限。</p>
+
+      <h3>1. 我们不收集任何个人数据</h3>
+      <ul>
+        <li>本扩展<strong>没有</strong>开发者自建服务器、遥测埋点、广告追踪或第三方统计脚本。</li>
+        <li>开发者无法也绝不会收集、查看、存储或出售您的浏览记录、图片、提示词或 API 密钥。</li>
+      </ul>
+
+      <h3>2. 图片与提示词如何传输（自带密钥 BYOK 模式）</h3>
+      <ul>
+        <li>仅当您主动在网页图片上右键点击「反推提示词」、拖入本地图片、粘贴截图或点击选图时，扩展才会读取该单张图片。</li>
+        <li>图片在您的浏览器本地完成尺寸校验与必要缩放后，直接从您的浏览器发送至您在设置页主动配置的视觉模型服务商接口（Google Gemini 官方 API、OpenAI 官方 API 或您自行填写的 OpenAI 兼容中转站）。</li>
+        <li>上述第三方模型服务商对数据的处理受其各自的隐私政策约束。</li>
+      </ul>
+
+      <h3>3. 本地存储内容与清理方式</h3>
+      <ul>
+        <li><strong>API 密钥与偏好设置</strong>：仅保存在本机浏览器的 <code>chrome.storage.local</code> 中，不同步至云端账号。</li>
+        <li><strong>最近一次反推缓存</strong>：仅保留最后一次反推结果与预览图，方便关闭侧边栏后再打开继续查看；新反推会自动覆盖旧记录。</li>
+        <li><strong>随时清除</strong>：您可以在设置页点击「清除所有缓存」或「清除全部 API 密钥」立即删除；卸载扩展时，浏览器也会自动清除所有本地数据。</li>
+      </ul>
+
+      <h3>4. 权限使用说明</h3>
+      <ul>
+        <li><code>contextMenus</code> / <code>sidePanel</code>：添加网页图片右键菜单并在侧边栏展示反推结果。</li>
+        <li><code>storage</code> / <code>unlimitedStorage</code>：在本地保存 API 密钥、偏好设置与最近一次高清原图缓存。</li>
+        <li><code>scripting</code> / <code>&lt;all_urls&gt;</code>：在任意网页识别被遮罩层覆盖的图片、获取高清源图地址，以及在原图受限时导出元素画面或裁剪可见区域。</li>
+        <li><code>declarativeNetRequest</code>：在遇到图片防盗链（403）时，临时为本扩展自身发起的图片下载请求补全 <code>Referer</code> 请求头，请求完成后立即销毁规则，不影响您的正常网页浏览。</li>
+      </ul>
+
+      <h3>5. 联系方式与开源透明度</h3>
+      <p>本扩展全部源代码公开托管于 <a href="https://github.com/chnesama/prompt-lens-extension" target="_blank" rel="noopener">GitHub</a>。如有隐私相关疑问，请通过 <a href="https://github.com/chnesama/prompt-lens-extension/issues" target="_blank" rel="noopener">GitHub Issues</a> 联系我们。</p>
+    </section>
+
+    <!-- English -->
+    <section class="card" id="en" lang="en">
+      <h2>Privacy Policy (English)</h2>
+      <p><strong>Prompt Lens (词镜)</strong> is a local-first, open-source browser extension with <strong>no developer backend server</strong>. This policy explains what data the extension processes and how permissions are used.</p>
+
+      <h3>1. No Data Collection or Analytics</h3>
+      <ul>
+        <li>The extension contains <strong>no analytics, telemetry, ads, or remote tracking scripts</strong>.</li>
+        <li>The developer never receives, accesses, stores, or sells your browsing history, images, generated prompts, or API keys.</li>
+      </ul>
+
+      <h3>2. Direct Image Transmission (Bring Your Own Key)</h3>
+      <ul>
+        <li>An image is only accessed when you explicitly trigger the extension (via the context menu, drag-and-drop, clipboard paste, or file picker).</li>
+        <li>After local header validation and optional downscaling in your browser, the image is sent directly from your browser to the vision model endpoint you configured in Settings (Google Gemini API, OpenAI API, or your custom OpenAI-compatible relay).</li>
+        <li>Data sent to those third-party providers is governed by each provider's own privacy policy.</li>
+      </ul>
+
+      <h3>3. Local Storage &amp; User Controls</h3>
+      <ul>
+        <li><strong>API keys and settings</strong> are stored exclusively on your device in <code>chrome.storage.local</code> and are never synced to cloud accounts.</li>
+        <li><strong>Latest analysis cache</strong> stores only the most recent reverse-prompt result locally so closing and reopening the side panel does not lose your work.</li>
+        <li>You can delete cached data or all saved API keys at any time in Settings. Uninstalling the extension removes all local data automatically.</li>
+      </ul>
+
+      <h3>4. Permissions Justification</h3>
+      <ul>
+        <li><code>contextMenus</code> / <code>sidePanel</code>: Adds the right-click menu item and renders results in Chrome's Side Panel.</li>
+        <li><code>storage</code> / <code>unlimitedStorage</code>: Saves local settings, API keys, and the latest high-resolution image cache.</li>
+        <li><code>scripting</code> / <code>&lt;all_urls&gt;</code>: Resolves target images behind transparent overlays, fetches high-res image URLs across domains, and exports DOM/canvas elements or visible tab crops as fallback.</li>
+        <li><code>declarativeNetRequest</code>: Creates a temporary session rule scoped strictly to this extension's own <code>initiatorDomains</code> to attach the page <code>Referer</code> header when fetching hotlink-protected images, then immediately removes the rule.</li>
+      </ul>
+
+      <h3>5. Open Source &amp; Contact</h3>
+      <p>The complete source code is publicly auditable on <a href="https://github.com/chnesama/prompt-lens-extension" target="_blank" rel="noopener">GitHub</a>. For privacy questions, please open an issue at <a href="https://github.com/chnesama/prompt-lens-extension/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+    </section>
+
+    <footer>
+      词镜 · Prompt Lens · Open-source under the MIT License
+    </footer>
+  </div>
+</body>
+</html>

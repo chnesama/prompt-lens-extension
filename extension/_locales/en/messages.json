@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Prompt Lens - Image to Prompt",
+    "description": "Extension display name in English Chrome Web Store and browser UI"
+  },
+  "extShortName": {
+    "message": "Prompt Lens",
+    "description": "Short name (max 12 chars)"
+  },
+  "extDescription": {
+    "message": "Right-click any web image to reverse-engineer accurate EN/ZH prompts and structured JSON for Nano Banana & GPT Image.",
+    "description": "Extension description for English store listing (max 132 chars)"
+  },
+  "actionTitle": {
+    "message": "Open Prompt Lens side panel",
+    "description": "Toolbar button tooltip"
+  },
+  "contextMenuTitle": {
+    "message": "Reverse Image Prompt",
+    "description": "Context menu item label"
+  }
+}

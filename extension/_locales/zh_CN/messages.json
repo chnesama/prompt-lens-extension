@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "词镜 · Prompt Lens",
+    "description": "中文环境下的扩展展示名称"
+  },
+  "extShortName": {
+    "message": "词镜",
+    "description": "中文简称"
+  },
+  "extDescription": {
+    "message": "在任意网页右键选中图片，精准反推中/英文生图提示词与结构化 JSON，直接用于 Nano Banana / GPT Image 复刻。",
+    "description": "中文商店简介"
+  },
+  "actionTitle": {
+    "message": "打开 词镜 · Prompt Lens 图片反推侧栏",
+    "description": "浏览器工具栏图标悬停提示"
+  },
+  "contextMenuTitle": {
+    "message": "反推提示词",
+    "description": "网页右键菜单标题"
+  }
+}

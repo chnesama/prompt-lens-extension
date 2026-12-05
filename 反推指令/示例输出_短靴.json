@@ -1,0 +1,89 @@
+{
+  "prompt": "Realistic outdoor lifestyle footwear photograph in a square 1:1 format, shot from a low camera at ankle height. A young child's legs, cropped by the top edge at mid-thigh, take a step along a dry dirt trail in autumn. The child wears loose khaki-beige cotton chinos with wide rolled-up cuffs, cream ribbed socks, and a pair of small camel-tan nubuck lace-up ankle boots. Each boot has a dark chocolate-brown padded collar and heel pull tab, gold-tone metal speed hooks laced with matching tan laces, visible tonal stitching, and a chunky lugged sole in the same camel tone with a stitched welt. The boot nearer the camera stands just left of center in the lower half, planted flat, its outer side facing the viewer with a small stitched rectangular tab at the ankle. The other boot steps behind it to the right, heel lifted and toe pressed into the dirt, showing a vertical metal side zipper on its camera-facing side. The ground is pale sandy soil with tiny pebbles, scattered dry yellow and brown leaves, and a thin bare twig lying across the lower-right foreground. Behind, golden autumn shrubs and dry grass melt into creamy bokeh, brightest in the upper left. Warm late-afternoon sunlight comes from behind and to the left, adding a gentle rim glow on the trouser edges and boot tops while the fronts stay softly lit, with soft, low-contrast shadows. Telephoto compression around 85mm, shallow depth of field around f/2, crisp focus on the boots and cuffs. Warm golden palette of camel, khaki, cream and ochre, natural grading, true-to-life suede texture. Cozy, candid autumn mood.",
+  "image_type": "photograph",
+  "genre": "children's footwear lifestyle / e-commerce photography",
+  "aspect_ratio": "1:1",
+  "subjects": [
+    {
+      "id": "child_legs",
+      "description": "Lower body of a young child mid-step, visible from mid-thigh down.",
+      "scale": "Young child, roughly 3 to 6 years old judging by leg proportions and boot size.",
+      "materials": "Soft cotton twill chinos; fine ribbed knit socks.",
+      "colors": "Khaki-beige trousers; cream socks.",
+      "details": "Wide rolled-up trouser cuffs sitting just above the boot collars; loose relaxed fit with soft creases at the knees.",
+      "pose_or_state": "Walking step: front leg straight and planted, rear leg bent with heel raised.",
+      "position": "Legs occupy the center of the frame and are cut off by the top edge at mid-thigh."
+    },
+    {
+      "id": "front_boot",
+      "description": "Child's lace-up ankle boot, nearer to the camera.",
+      "scale": "Child size, small and rounded at the toe.",
+      "materials": "Matte nubuck upper; padded leather collar; rubber lug sole.",
+      "colors": "Camel-tan upper and sole; dark chocolate-brown collar and heel tab; gold-tone hooks.",
+      "details": "Gold-tone metal speed hooks, tan laces tied in a bow, tonal stitching, a small stitched rectangular tab on the outer ankle, chunky lugged sole with a stitched welt.",
+      "pose_or_state": "Planted flat on the ground, toe pointing left.",
+      "position": "Just left of center in the lower half, outer side facing the camera."
+    },
+    {
+      "id": "rear_boot",
+      "description": "The matching boot on the trailing foot.",
+      "scale": "Same child size as the front boot.",
+      "materials": "Same nubuck upper, padded collar and rubber lug sole.",
+      "colors": "Same camel-tan with dark chocolate-brown collar and heel pull tab.",
+      "details": "Vertical metal zipper with a pull on the camera-facing side; heel pull tab visible at the top of the heel.",
+      "pose_or_state": "Heel lifted off the ground, toe pressed into the dirt, sole angled.",
+      "position": "Behind the front boot and to the right, in the right half of the lower frame."
+    }
+  ],
+  "text_elements": [],
+  "scene": {
+    "setting": "A dry dirt trail through autumn scrubland.",
+    "background": "Golden-yellow shrubs and dry grass, heavily blurred into creamy bokeh, brightest in the upper left.",
+    "foreground": "Pale sandy soil with tiny pebbles, scattered dry yellow and brown leaves, and a thin bare twig lying across the lower right."
+  },
+  "composition": {
+    "shot_size": "Close-up of the lower legs and feet.",
+    "framing": "Top edge cuts through the child's thighs; both boots fully inside the frame with ground visible below them.",
+    "layout": "The two boots form a gentle diagonal from lower left to right; the legs fill the center while the background softly fills the upper corners."
+  },
+  "camera": {
+    "angle": "Low side view from ankle height, slightly three-quarter.",
+    "lens": "Telephoto compression, roughly 85mm equivalent.",
+    "depth_of_field": "Shallow, around f/2; background reduced to smooth bokeh.",
+    "focus": "Sharp on the boots, laces, zipper and trouser cuffs."
+  },
+  "lighting": {
+    "key_light": "Warm late-afternoon sunlight from behind and to the left of the subject.",
+    "fill_and_rim": "Gentle rim glow on the trouser edges and boot tops; ambient bounce from the pale ground softly fills the fronts.",
+    "quality": "Soft and diffuse, low contrast.",
+    "color_temperature": "Warm golden daylight.",
+    "shadows": "Soft, short contact shadows under the boots."
+  },
+  "color": {
+    "palette": [
+      {"name": "camel tan", "hex": "#C08A4A", "area": "boot uppers and soles"},
+      {"name": "khaki beige", "hex": "#C9B79C", "area": "trousers"},
+      {"name": "dark chocolate", "hex": "#3E2A20", "area": "boot collars and heel tabs"},
+      {"name": "cream", "hex": "#EDE3D1", "area": "socks"},
+      {"name": "ochre yellow", "hex": "#C9A13B", "area": "background shrubs"},
+      {"name": "pale sand", "hex": "#CDB497", "area": "dirt path"}
+    ],
+    "grading": "Natural warm grading with moderate saturation and soft contrast."
+  },
+  "style": {
+    "medium": "Realistic digital photograph.",
+    "aesthetic": "Cozy, candid autumn lifestyle look for children's footwear.",
+    "texture": "Clean and sharp in focus areas, smooth bokeh, visible nubuck and fabric texture, no noticeable grain."
+  },
+  "must_keep": [
+    "A child's legs and child-size boots, not an adult's.",
+    "Front boot planted flat just left of center; rear boot to the right with heel raised and toe touching the ground.",
+    "Vertical side zipper on the camera-facing side of the rear boot.",
+    "Dark chocolate-brown padded collars contrasting with the camel-tan nubuck uppers.",
+    "Low ankle-height camera with shallow depth of field and a warm golden blurred background."
+  ],
+  "uncertain": [
+    "Exact sun direction; the light is soft and the brighter background suggests backlight from the upper left.",
+    "Whether the rectangular ankle tab on the front boot is a hook-and-loop strap or a decorative patch."
+  ]
+}
