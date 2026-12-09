@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReversePromptResult",
+  "description": "Reverse-engineered image replication prompt. All properties are required and no union/null types are used, so the same schema works with OpenAI strict structured outputs and Gemini responseJsonSchema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["prompt", "image_type", "genre", "aspect_ratio", "subjects", "text_elements", "scene", "composition", "camera", "lighting", "color", "style", "must_keep", "uncertain"],
+  "properties": {
+    "prompt": {"type": "string", "description": "Complete self-contained English generation prompt."},
+    "image_type": {"type": "string", "enum": ["photograph", "3d_render", "illustration", "painting", "graphic_design", "screenshot", "other"]},
+    "genre": {"type": "string"},
+    "aspect_ratio": {"type": "string"},
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "scale", "materials", "colors", "details", "pose_or_state", "position"],
+        "properties": {
+          "id": {"type": "string"},
+          "description": {"type": "string"},
+          "scale": {"type": "string"},
+          "materials": {"type": "string"},
+          "colors": {"type": "string"},
+          "details": {"type": "string"},
+          "pose_or_state": {"type": "string"},
+          "position": {"type": "string"}
+        }
+      }
+    },
+    "text_elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content", "position", "typography", "color"],
+        "properties": {
+          "content": {"type": "string"},
+          "position": {"type": "string"},
+          "typography": {"type": "string"},
+          "color": {"type": "string"}
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setting", "background", "foreground"],
+      "properties": {
+        "setting": {"type": "string"},
+        "background": {"type": "string"},
+        "foreground": {"type": "string"}
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shot_size", "framing", "layout"],
+      "properties": {
+        "shot_size": {"type": "string"},
+        "framing": {"type": "string"},
+        "layout": {"type": "string"}
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle", "lens", "depth_of_field", "focus"],
+      "properties": {
+        "angle": {"type": "string"},
+        "lens": {"type": "string"},
+        "depth_of_field": {"type": "string"},
+        "focus": {"type": "string"}
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_light", "fill_and_rim", "quality", "color_temperature", "shadows"],
+      "properties": {
+        "key_light": {"type": "string"},
+        "fill_and_rim": {"type": "string"},
+        "quality": {"type": "string"},
+        "color_temperature": {"type": "string"},
+        "shadows": {"type": "string"}
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette", "grading"],
+      "properties": {
+        "palette": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "hex", "area"],
+            "properties": {
+              "name": {"type": "string"},
+              "hex": {"type": "string"},
+              "area": {"type": "string"}
+            }
+          }
+        },
+        "grading": {"type": "string"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["medium", "aesthetic", "texture"],
+      "properties": {
+        "medium": {"type": "string"},
+        "aesthetic": {"type": "string"},
+        "texture": {"type": "string"}
+      }
+    },
+    "must_keep": {"type": "array", "items": {"type": "string"}},
+    "uncertain": {"type": "array", "items": {"type": "string"}}
+  }
+}

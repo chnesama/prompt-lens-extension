@@ -1,0 +1,123 @@
+{
+  "prompt": "Warm editorial close-up floral photograph in a vertical 2:3 format, shot from a high three-quarter angle looking down into a hand-tied bouquet wrapped in vintage cream English newsprint paper. Centered in the middle of the arrangement is a single large, fully open golden-yellow sunflower with layered pointed petals and a deep dark-brown textured disc center, angled upward and slightly toward the viewer. Directly below the sunflower sits a cluster of three burnt-orange garden roses: one larger blooming rose slightly left of center in crisp focus, a tighter rose bud tucked to its lower right, and a third bloom partially nested behind it on the right. Rising behind the sunflower in the upper left are three dusty-peach daisy-like chrysanthemums with olive-green centers and dark green serrated leaves. A diagonal sprig of muted sage-green oval eucalyptus leaves with faint reddish rims extends toward the mid-left edge, balanced on the upper right by delicate slender stems of tiny white chamomile-like filler blossoms and green buds. Layered, flared sheets of aged beige newspaper-style wrapping paper with dense sepia serif print cradle the flowers, featuring a bold vertical dark-brown serif word 'Collectio' partially visible along the lower-center fold, cinched at the base with a wide black satin ribbon tied into a bow showing subtle gold lettering along the collar band. The bouquet fills almost the entire frame, cropped at the left, right, and bottom edges, with an out-of-focus dark tropical leaf cutting into the extreme upper-left corner and soft muted warm-gray and hint of slate-blue background bokeh at the top. Soft warm diffused indoor lighting from above and slightly left creates gentle shading inside the rose petals and deep warm shadows in the paper folds. Portrait focal length around 65mm, shallow depth of field around f/2.4, sharp focus on the front sunflower petals, central orange rose, and lower newsprint fold, natural warm film-like grain, cozy boutique florist mood.",
+  "image_type": "photograph",
+  "genre": "editorial floral still-life / boutique florist photography",
+  "aspect_ratio": "2:3",
+  "subjects": [
+    {
+      "id": "center_sunflower",
+      "description": "Large fully open sunflower serving as the main focal flower of the bouquet.",
+      "scale": "Dominant central bloom occupying roughly a third of the frame width.",
+      "materials": "Velvety layered botanical petals with a dense matte textured seed disc.",
+      "colors": "Vibrant golden yellow petals transitioning to deeper amber-yellow near the center; rich dark brown center disc.",
+      "details": "Multiple overlapping rings of pointed yellow petals curling softly upward and forward, catching warm top light.",
+      "pose_or_state": "Fully bloomed, angled slightly upward and facing forward toward the viewer.",
+      "position": "Dead center of the bouquet, slightly right of the vertical midline."
+    },
+    {
+      "id": "orange_roses",
+      "description": "Cluster of three warm terracotta-orange garden roses nestled beneath the sunflower.",
+      "scale": "Medium blooms, each roughly a third the width of the sunflower.",
+      "materials": "Soft matte layered rose petals with gently curled outer edges.",
+      "colors": "Rich warm burnt-orange and terracotta with deeper rust shading inside the petal folds.",
+      "details": "Leftmost front rose is fully opened with swirling central petals; a smaller tighter rose sits immediately to its lower right, with a third partial bloom tucked further right.",
+      "pose_or_state": "Facing forward and slightly upward, tightly nestled between the lower sunflower petals and the front paper rim.",
+      "position": "Lower center directly beneath the sunflower, above the front newsprint cuff."
+    },
+    {
+      "id": "peach_chrysanthemums",
+      "description": "Small cluster of three muted peach-apricot daisy-like chrysanthemums with dark green foliage.",
+      "scale": "Small blooms roughly half the diameter of the orange roses.",
+      "materials": "Delicate matte multi-layered petals and dark matte serrated leaves.",
+      "colors": "Muted dusty peach and warm cream petals with olive-green centers.",
+      "details": "Softly out of focus compared to the center sunflower, rising just behind the left side of the bouquet.",
+      "pose_or_state": "Tilted upward and slightly right.",
+      "position": "Upper-left quadrant behind the sunflower and above the eucalyptus sprig."
+    },
+    {
+      "id": "eucalyptus_and_white_filler",
+      "description": "Accent greenery consisting of a sage-green eucalyptus sprig on the left and delicate white filler blossoms on the right.",
+      "scale": "Fine botanical accents framing the main blooms.",
+      "materials": "Powdery matte round-oval eucalyptus leaves and thin wiry green stems with tiny matte white petals.",
+      "colors": "Dusty sage green leaves with subtle reddish-brown rims; tiny crisp white blossoms with green buds.",
+      "details": "Eucalyptus stem extends diagonally up-left toward the frame edge; airy white star-like blooms cascade loosely on the upper right.",
+      "pose_or_state": "Natural organic spread framing the central yellow sunflower.",
+      "position": "Mid-left for the eucalyptus sprig; mid-to-upper right for the white filler flowers."
+    },
+    {
+      "id": "vintage_newsprint_wrap",
+      "description": "Layered cone-shaped bouquet wrap made of aged cream English newspaper-print kraft paper, tied with a black satin ribbon.",
+      "scale": "Encloses the entire floral arrangement from the top corners down to the narrow gathered handle.",
+      "materials": "Slightly crisp matte kraft-style printed paper and smooth dark satin ribbon.",
+      "colors": "Warm aged cream and beige paper with dark sepia-brown printed text; deep black ribbon with faint metallic gold lettering.",
+      "details": "Multiple folded flaps flare out at the top and curl softly at the lower front cuff; a bold serif heading reads 'Collectio' vertically upward along the lower center fold; black ribbon ties in a soft bow at the waist.",
+      "pose_or_state": "Folded tightly around the stems and flaring upward around the flowers.",
+      "position": "Surrounds the entire bouquet from top edges down to the bottom edge."
+    }
+  ],
+  "text_elements": [
+    {
+      "content": "Collectio",
+      "position": "Lower-center folded front cuff of the newsprint wrapping paper, oriented vertically reading upward.",
+      "typography": "Classic dark serif headline font, medium weight, rotated 90 degrees counterclockwise with the final letter tucked into the paper crease.",
+      "color": "Dark sepia brown ink on warm cream aged paper."
+    },
+    {
+      "content": "Small English newspaper columns",
+      "position": "Across all visible inner and outer sheets of the vintage newsprint bouquet wrap.",
+      "typography": "Dense small serif body copy arranged in narrow columns, mostly softly blurred or partially folded.",
+      "color": "Muted dark brown ink on aged cream paper."
+    }
+  ],
+  "scene": {
+    "setting": "Warm indoor boutique flower shop or studio tabletop setting.",
+    "background": "Heavily blurred warm neutral indoor tones with a small patch of muted slate blue visible behind the upper-right paper corner.",
+    "foreground": "A glossy dark-green tropical leaf edge intrudes slightly into the extreme upper-left corner; the folded newsprint cuff and black ribbon bow anchor the bottom foreground."
+  },
+  "composition": {
+    "shot_size": "Tight close-up capturing the floral crown and upper-to-lower wrapped body of the bouquet.",
+    "framing": "Left, right, and bottom edges crop tightly through the flared newsprint paper and black ribbon tails; the extreme upper-left corner is clipped by a dark green leaf.",
+    "layout": "Centered triangular floral cluster anchored by the bright yellow sunflower in the middle, balanced vertically between the peach blooms above and the orange roses and tied ribbon below."
+  },
+  "camera": {
+    "angle": "Elevated three-quarter close-up looking downward at roughly 35 degrees into the bouquet.",
+    "lens": "Short telephoto / portrait lens look around 65mm to 85mm with gentle natural compression.",
+    "depth_of_field": "Shallow depth of field around f/2.4; rear blooms, upper paper flaps, and bottom ribbon soften smoothly.",
+    "focus": "Sharp on the foreground sunflower petals, central burnt-orange rose, eucalyptus edge, and the 'Collectio' newsprint crease."
+  },
+  "lighting": {
+    "key_light": "Soft diffused warm indoor overhead lighting coming from above and slightly to the left.",
+    "fill_and_rim": "Gentle warm ambient bounce inside the cream paper cone softly illuminates the undersides of the petals.",
+    "quality": "Soft, natural, medium-low contrast with rich velvety midtones.",
+    "color_temperature": "Warm indoor tungsten-daylight blend around 4200K–4600K.",
+    "shadows": "Soft, deep warm-brown shadows tucked inside the paper folds, beneath the sunflower petals, and around the black ribbon."
+  },
+  "color": {
+    "palette": [
+      {"name": "golden sunflower yellow", "hex": "#F4BE1A", "area": "central sunflower petals"},
+      {"name": "burnt terracotta orange", "hex": "#D45C29", "area": "foreground rose cluster"},
+      {"name": "aged newsprint cream", "hex": "#C9B38C", "area": "vintage newspaper wrapping paper"},
+      {"name": "dusty sage green", "hex": "#6E7F56", "area": "eucalyptus leaves and flower stems"},
+      {"name": "deep espresso brown", "hex": "#2B1E16", "area": "sunflower center disc and paper fold shadows"},
+      {"name": "satin black", "hex": "#161514", "area": "tied ribbon bow at base"}
+    ],
+    "grading": "Warm, rich, slightly nostalgic natural photographic grading with gentle shadow depth and authentic floral saturation."
+  },
+  "style": {
+    "medium": "Candid natural-light digital photography with subtle organic grain.",
+    "aesthetic": "Cozy European-style boutique florist editorial, warm and tactile.",
+    "texture": "Fine natural photographic grain, velvety petal micro-texture, and matte fibrous paper grain."
+  },
+  "must_keep": [
+    "Single large bright golden-yellow sunflower centered as the visual hero with a dark-brown seed disc.",
+    "Cluster of three burnt-orange roses tucked directly underneath the sunflower petals.",
+    "Vintage cream English newsprint wrapping paper with fine sepia print and the vertical word 'Collectio' visible on the lower-center fold.",
+    "Sage-green eucalyptus sprig projecting mid-left, dusty-peach chrysanthemums upper-left, and airy tiny white blossoms upper-right.",
+    "Black satin ribbon bow with faint metallic gold lettering tied around the gathered base.",
+    "Tight vertical 2:3 framing from a ~35-degree downward angle under warm diffused indoor lighting."
+  ],
+  "uncertain": [
+    "Exact full lettering printed in gold along the partially folded black satin ribbon collar.",
+    "Full wording of the dense small-print English newspaper articles on the wrapping paper."
+  ]
+}

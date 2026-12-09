@@ -1,0 +1,15 @@
+# macOS AppleDouble & Finder metadata
+._*
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor & logs
+.vscode/
+.idea/
+*.log
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem

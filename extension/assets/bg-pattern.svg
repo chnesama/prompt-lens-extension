@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 132 132">
+  <g stroke="#000" stroke-width="1.2" stroke-linecap="round" fill="none">
+  <g transform="translate(22.0 24.0) rotate(20)"><line x1="-4.1" y1="0" x2="4.1" y2="0"/><line x1="0" y1="-4.1" x2="0" y2="4.1"/></g>
+  <g transform="translate(92.0 34.0) rotate(44)"><line x1="-4.0" y1="0" x2="4.0" y2="0"/><line x1="0" y1="-4.0" x2="0" y2="4.0"/></g>
+  <g transform="translate(52.0 82.0) rotate(38)"><line x1="-4.1" y1="0" x2="4.1" y2="0"/><line x1="0" y1="-4.1" x2="0" y2="4.1"/></g>
+  <g transform="translate(114.0 108.0) rotate(14)"><line x1="-4.0" y1="0" x2="4.0" y2="0"/><line x1="0" y1="-4.0" x2="0" y2="4.0"/></g>
+  <line x1="-4.5" y1="0" x2="4.5" y2="0" transform="translate(58.0 14.0) rotate(86)"/>
+  <line x1="-4.3" y1="0" x2="4.3" y2="0" transform="translate(118.0 16.0) rotate(-36)"/>
+  <line x1="-4.5" y1="0" x2="4.5" y2="0" transform="translate(14.0 58.0) rotate(5)"/>
+  <line x1="-4.3" y1="0" x2="4.3" y2="0" transform="translate(68.0 52.0) rotate(34)"/>
+  <line x1="-4.4" y1="0" x2="4.4" y2="0" transform="translate(114.0 68.0) rotate(-64)"/>
+  <line x1="-4.5" y1="0" x2="4.5" y2="0" transform="translate(24.0 104.0) rotate(-42)"/>
+  <line x1="-4.4" y1="0" x2="4.4" y2="0" transform="translate(76.0 114.0) rotate(18)"/>
+  <line x1="-4.2" y1="0" x2="4.2" y2="0" transform="translate(44.0 124.0) rotate(-16)"/>
+  <line x1="-4.2" y1="0" x2="4.2" y2="0" transform="translate(44.0 -8.0) rotate(-16)"/>
+  <line x1="-4.3" y1="0" x2="4.3" y2="0" transform="translate(94.0 86.0) rotate(72)"/>
+  </g>
+  <g fill="#000">
+  <circle cx="6.0" cy="8.0" r="1.10"/>
+  <circle cx="138.0" cy="8.0" r="1.10"/>
+  <circle cx="6.0" cy="140.0" r="1.10"/>
+  <circle cx="138.0" cy="140.0" r="1.10"/>
+  <circle cx="40.0" cy="10.0" r="1.05"/>
+  <circle cx="40.0" cy="142.0" r="1.05"/>
+  <circle cx="78.0" cy="10.0" r="1.10"/>
+  <circle cx="78.0" cy="142.0" r="1.10"/>
+  <circle cx="108.0" cy="6.0" r="1.05"/>
+  <circle cx="108.0" cy="138.0" r="1.05"/>
+  <circle cx="42.0" cy="34.0" r="1.10"/>
+  <circle cx="74.0" cy="28.0" r="1.05"/>
+  <circle cx="124.0" cy="40.0" r="1.10"/>
+  <circle cx="-8.0" cy="40.0" r="1.10"/>
+  <circle cx="36.0" cy="56.0" r="1.05"/>
+  <circle cx="92.0" cy="56.0" r="1.10"/>
+  <circle cx="8.0" cy="80.0" r="1.05"/>
+  <circle cx="140.0" cy="80.0" r="1.05"/>
+  <circle cx="32.0" cy="82.0" r="1.10"/>
+  <circle cx="74.0" cy="86.0" r="1.05"/>
+  <circle cx="126.0" cy="86.0" r="1.10"/>
+  <circle cx="-6.0" cy="86.0" r="1.10"/>
+  <circle cx="10.0" cy="118.0" r="1.05"/>
+  <circle cx="142.0" cy="118.0" r="1.05"/>
+  <circle cx="58.0" cy="102.0" r="1.10"/>
+  <circle cx="96.0" cy="120.0" r="1.05"/>
+  <circle cx="64.0" cy="68.0" r="1.05"/>
+  <circle cx="18.0" cy="42.0" r="1.05"/>
+  <circle cx="104.0" cy="46.0" r="1.05"/>
+  </g>
+</svg>

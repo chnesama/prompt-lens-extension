@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings · Prompt Lens</title>
+  <script src="../shared/theme-preload.js"></script>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand" aria-label="Prompt Lens">
+          <span class="brand-main">Prompt</span>
+          <span class="brand-script" aria-hidden="true">lens</span>
+        </div>
+
+        <div class="ui-lang-picker" id="uiLangPicker">
+          <button
+            type="button"
+            class="ui-lang-trigger"
+            id="uiLangTrigger"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            data-i18n-title="optUiLang"
+            data-i18n-aria="optUiLang"
+            title="Interface Language"
+            aria-label="Interface Language"
+          >
+            <svg class="ui-lang-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M2.5 12h19"/>
+              <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19"/>
+            </svg>
+            <span id="uiLangTriggerLabel" data-i18n="optUiLangAutoShort">Auto</span>
+            <svg class="ui-lang-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="ui-lang-menu" id="uiLangMenu" role="menu" data-i18n-aria="optUiLang" aria-label="Interface Language" hidden>
+            <button type="button" class="ui-lang-option" role="menuitemradio" data-ui-lang="auto" aria-checked="true">
+              <span data-i18n="optUiLangAuto">Auto (Browser)</span>
+              <span class="ui-lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="ui-lang-option" role="menuitemradio" data-ui-lang="zh" aria-checked="false">
+              <span data-i18n="optUiLangZh">简体中文</span>
+              <span class="ui-lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="ui-lang-option" role="menuitemradio" data-ui-lang="en" aria-checked="false">
+              <span data-i18n="optUiLangEn">English</span>
+              <span class="ui-lang-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="subtitle" data-i18n="optionsSubtitle">Configure API keys, OpenAI-compatible relays, output language, and theme. Only the latest analysis is cached locally and can be cleared anytime.</p>
+    </header>
+
+    <main class="sections">
+      <!-- Defaults, Language & Theme -->
+      <section class="card" aria-labelledby="defaultsHeading">
+        <h2 id="defaultsHeading" data-i18n="optSectionPrefs">Preferences &amp; Appearance</h2>
+        <div class="two-col">
+          <label class="field">
+            <span data-i18n="optDefaultModel">Default Vision Model</span>
+            <select id="defaultModelSelect"></select>
+          </label>
+          <label class="field">
+            <span data-i18n="optDefaultFocus">Default Focus</span>
+            <select id="defaultFocusSelect"></select>
+          </label>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <span data-i18n="optOutputLang">Prompt Output Language</span>
+            <div class="segmented" id="languageSegment" role="radiogroup" data-i18n-aria="optOutputLang" aria-label="Prompt Output Language">
+              <button type="button" class="seg-btn" role="radio" data-lang="en" aria-checked="true" data-i18n="optOutputLangEn">English (EN)</button>
+              <button type="button" class="seg-btn" role="radio" data-lang="zh" aria-checked="false" data-i18n="optOutputLangZh">Chinese (中文)</button>
+            </div>
+            <p class="field-tip" data-i18n="optOutputLangTip">In Chinese mode, the generation prompt is in Simplified Chinese; JSON keeps English keys with Chinese values (in-image text stays verbatim).</p>
+          </div>
+
+          <div class="field">
+            <span data-i18n="optTheme">Theme</span>
+            <div class="segmented" id="themeSegment" role="radiogroup" data-i18n-aria="optTheme" aria-label="Theme">
+              <button type="button" class="seg-btn" role="radio" data-theme-choice="light" aria-checked="true" data-i18n="optThemeLight">Light</button>
+              <button type="button" class="seg-btn" role="radio" data-theme-choice="dark" aria-checked="false" data-i18n="optThemeDark">Dark</button>
+              <button type="button" class="seg-btn" role="radio" data-theme-choice="system" aria-checked="false" data-i18n="optThemeSystem">System</button>
+            </div>
+            <p class="field-tip" data-i18n="optThemeTip">Warm paper light mode by default; dark mode uses low-glare charcoal tones suited for creative tools.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gemini Official -->
+      <section class="card" aria-labelledby="geminiHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="geminiHeading" data-i18n="optGeminiTitle">Google Gemini (Official)</h2>
+            <p class="hint"><span data-i18n="optGeminiHintPrefix">Connects directly to Google AI Studio (</span><code>generativelanguage.googleapis.com</code><span data-i18n="optGeminiHintSuffix">) with high-res vision and JSON Schema enabled.</span></p>
+          </div>
+          <button type="button" class="test-btn" id="testGeminiBtn" data-i18n="optBtnTest">Test Connection</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span data-i18n="optApiKey">API Key</span>
+            <div class="secret-row">
+              <input type="password" id="geminiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+              <button type="button" class="toggle-secret" data-target="geminiKey" data-i18n="optShow">Show</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span data-i18n="optGeminiModelsLabel">Model IDs (one per line; strongest vision model recommended)</span>
+            <textarea id="geminiModels" rows="4" spellcheck="false" placeholder="gemini-4-carbon"></textarea>
+          </label>
+        </div>
+        <p class="test-status" id="geminiStatus" hidden></p>
+      </section>
+
+      <!-- OpenAI Official -->
+      <section class="card" aria-labelledby="openaiHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="openaiHeading" data-i18n="optOpenaiTitle">OpenAI (Official)</h2>
+            <p class="hint"><span data-i18n="optOpenaiHintPrefix">Uses the Responses API (</span><code>api.openai.com/v1/responses</code><span data-i18n="optOpenaiHintMid">) with </span><code>detail: high</code><span data-i18n="optOpenaiHintSuffix"> and strict JSON Schema.</span></p>
+          </div>
+          <button type="button" class="test-btn" id="testOpenaiBtn" data-i18n="optBtnTest">Test Connection</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span data-i18n="optApiKey">API Key</span>
+            <div class="secret-row">
+              <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+              <button type="button" class="toggle-secret" data-target="openaiKey" data-i18n="optShow">Show</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span data-i18n="optOpenaiModelsLabel">Model IDs (one per line)</span>
+            <textarea id="openaiModels" rows="3" spellcheck="false" placeholder="gpt-5.4"></textarea>
+          </label>
+        </div>
+        <p class="test-status" id="openaiStatus" hidden></p>
+      </section>
+
+      <!-- OpenAI-Compatible Relays -->
+      <section class="card" aria-labelledby="relayHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="relayHeading" data-i18n="optRelaySectionTitle">OpenAI-Compatible Relays</h2>
+            <p class="hint" data-i18n="optRelaySectionHint">Add one or more custom relays to use Claude, Gemini, GPT, or any vision model. "Test Connection" automatically detects the supported structured output mode.</p>
+          </div>
+          <button type="button" class="outline-btn" id="addRelayBtn" data-i18n="optBtnAddRelay">+ Add Relay</button>
+        </div>
+
+        <div class="relay-list" id="relayList"></div>
+        <p class="empty-relay" id="emptyRelayNote" data-i18n="optEmptyRelay">No custom relays yet. Click "+ Add Relay" above to configure one.</p>
+      </section>
+
+      <!-- Cache & Privacy -->
+      <section class="card privacy-card" aria-labelledby="privacyHeading">
+        <h2 id="privacyHeading" data-i18n="optPrivacyTitle">Cache &amp; Privacy</h2>
+        <ul class="privacy-list">
+          <li data-i18n="optPrivacyItem1">Images are checked locally (up to 5 MP) and sent directly from your browser to your selected model provider — never through any intermediary server.</li>
+          <li><span data-i18n="optPrivacyItem2Prefix">API keys are stored solely in your local browser </span><code>chrome.storage.local</code><span data-i18n="optPrivacyItem2Suffix">, never synced to cloud accounts, and removed automatically on uninstall.</span></li>
+          <li><span data-i18n="optPrivacyItem3Prefix">Only your </span><strong data-i18n="optPrivacyItem3Strong">latest</strong><span data-i18n="optPrivacyItem3Suffix"> analysis is cached locally so reopening the side panel preserves your work; each new analysis replaces the previous record.</span></li>
+        </ul>
+        <div class="cache-row">
+          <span class="cache-info" id="cacheInfo" data-i18n="optCacheChecking">Local cache: checking…</span>
+          <div class="danger-actions">
+            <button type="button" class="outline-btn" id="clearCacheBtn" data-i18n="optBtnClearCache">Clear Cache</button>
+            <button type="button" class="danger-btn" id="clearKeysBtn" data-i18n="optBtnClearKeys">Clear All API Keys</button>
+          </div>
+        </div>
+        <p class="test-status" id="cacheStatus" hidden></p>
+      </section>
+    </main>
+
+    <footer class="save-bar">
+      <span class="save-msg" id="saveMsg" role="status"></span>
+      <button type="button" class="primary-btn" id="saveBtn" data-i18n="optBtnSave">Save Settings</button>
+    </footer>
+  </div>
+
+  <template id="relayCardTemplate">
+    <div class="relay-item">
+      <div class="relay-item-head">
+        <strong class="relay-item-title" data-i18n="optRelayDefaultTitle">Relay</strong>
+        <div class="relay-item-actions">
+          <button type="button" class="test-btn relay-test-btn" data-i18n="optBtnTest">Test Connection</button>
+          <button type="button" class="remove-btn relay-remove-btn" data-i18n="optBtnRemove">Remove</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <label class="field">
+          <span data-i18n="optRelayNameLabel">Name</span>
+          <input type="text" class="relay-name" data-i18n-placeholder="optRelayNamePlaceholder" placeholder="e.g., Main Relay">
+        </label>
+        <label class="field">
+          <span data-i18n="optRelayUrlLabel">Base URL</span>
+          <input type="url" class="relay-url" placeholder="https://api.example.com/v1" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="two-col">
+        <label class="field">
+          <span data-i18n="optApiKey">API Key</span>
+          <div class="secret-row">
+            <input type="password" class="relay-key" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button type="button" class="toggle-secret relay-toggle-key" data-i18n="optShow">Show</button>
+          </div>
+        </label>
+        <label class="field">
+          <span data-i18n="optRelayCapLabel">Structured Output Mode</span>
+          <select class="relay-capability"></select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span data-i18n="optRelayModelsLabel">Model IDs (one per line)</span>
+        <textarea class="relay-models" rows="3" spellcheck="false" placeholder="claude-sonnet-5-5&#10;gpt-5.4&#10;gemini-4-carbon"></textarea>
+      </label>
+      <p class="test-status is-warn relay-http-warn" data-i18n="optRelayHttpWarn" hidden>This Base URL uses unencrypted HTTP. Your API key and images could be exposed in transit — HTTPS is strongly recommended (safe to ignore for localhost/LAN).</p>
+      <p class="test-status relay-status" hidden></p>
+    </div>
+  </template>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

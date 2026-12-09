@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prompt Lens</title>
+  <script src="../shared/theme-preload.js"></script>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <!-- Compact editorial header (~48px) -->
+    <header class="topbar">
+      <div class="brand" aria-label="Prompt Lens">
+        <span class="brand-main">Prompt</span>
+        <span class="brand-script" aria-hidden="true">lens</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn compact-btn" id="langQuickBtn" title="Switch prompt output language (EN / ZH)">EN</button>
+        <button type="button" class="pill-btn icon-btn" id="themeQuickBtn" title="Switch theme: Light / Dark / System" aria-label="Switch theme"></button>
+        <button type="button" class="pill-btn" id="pickLocalBtn" data-i18n="btnPickLocal" data-i18n-title="btnPickLocalTitle" title="Choose a local image">Image</button>
+        <button type="button" class="pill-btn" id="settingsBtn" data-i18n="btnSettings" data-i18n-title="btnSettingsTitle" title="Configure API keys, language, and theme">Settings</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden>
+    </header>
+
+    <main class="main">
+      <!-- Setup notice when no API key is configured -->
+      <section class="setup-banner" id="setupBanner" hidden>
+        <div class="setup-banner-text">
+          <strong data-i18n="setupBannerTitle">No Vision Model API Key Configured</strong>
+          <span data-i18n="setupBannerDesc">Add a Gemini, OpenAI, or custom relay API key in Settings to get started.</span>
+        </div>
+        <button type="button" class="dark-mini-btn" id="goSetupBtn" data-i18n="setupBannerBtn">Configure</button>
+      </section>
+
+      <!-- Empty state before any image is selected -->
+      <section class="empty-stage" id="emptyStage">
+        <div class="empty-drop-card" id="emptyDropCard">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <p class="empty-title" data-i18n="emptyTitle">Right-click any image → "Reverse Image Prompt"</p>
+          <p class="empty-sub" data-i18n="emptySub">Or drag an image here, press ⌘V / Ctrl+V to paste a screenshot, or pick a file below</p>
+          <button type="button" class="outline-btn" id="emptyPickBtn" data-i18n="emptyPickBtn">Choose Local Image</button>
+        </div>
+      </section>
+
+      <!-- Image preview section -->
+      <figure class="photo-block" id="photoBlock" hidden>
+        <div class="photo-stage" id="photoStage">
+          <button type="button" class="photo-zoom-btn" id="photoZoomBtn" data-i18n-title="photoZoomTitle" title="Click to inspect full image">
+            <img id="previewImg" data-i18n-alt="previewImgAlt" alt="Current image to analyze">
+          </button>
+        </div>
+        <figcaption class="photo-caption">
+          <span class="photo-meta">
+            <span class="source-pill" id="sourcePill" data-i18n="sourceOriginal">Original</span>
+            <span class="size-text" id="sizeText"></span>
+            <span class="ratio-pill" id="ratioPill" hidden></span>
+          </span>
+          <button type="button" class="link-btn" id="clearPhotoBtn" data-i18n="btnClearPhoto">Clear</button>
+        </figcaption>
+      </figure>
+
+      <!-- Small image warning (non-blocking) -->
+      <div class="warn-banner" id="smallImageBanner" role="status" hidden>
+        <span id="smallImageText"></span>
+      </div>
+
+      <!-- Contextual info banner (cache degradation / language switch hint / gentle non-destructive notice) -->
+      <div class="info-banner" id="infoBanner" role="status" hidden>
+        <span id="infoBannerText"></span>
+      </div>
+
+      <!-- Compact single-row controls: model + focus + re-analyze -->
+      <section class="controls-bar" data-i18n-aria="controlsAria" aria-label="Analysis Controls">
+        <label class="ctrl-field ctrl-model">
+          <span class="sr-only" data-i18n="labelVisionModel">Vision Model</span>
+          <select id="modelSelect" data-i18n-aria="labelVisionModel" aria-label="Vision Model"></select>
+        </label>
+        <label class="ctrl-field ctrl-focus">
+          <span class="sr-only" data-i18n="labelFocus">Focus</span>
+          <select id="focusSelect" data-i18n-aria="labelFocus" aria-label="Focus"></select>
+        </label>
+        <button type="button" class="reanalyze-btn" id="reanalyzeBtn" disabled data-i18n-title="btnReanalyzeTitle" title="Re-analyze using the current model, focus, and output language">Analyze</button>
+      </section>
+
+      <!-- Loading / progress card -->
+      <section class="status-card" id="loadingCard" aria-live="polite" hidden>
+        <div class="loading-row">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="loading-text" id="loadingText" data-i18n="loadingPreparing">Preparing image…</span>
+        </div>
+        <button type="button" class="cancel-btn" id="cancelBtn" data-i18n="btnCancel">Cancel</button>
+      </section>
+
+      <!-- Error card -->
+      <section class="error-card" id="errorCard" role="alert" hidden>
+        <p class="error-title" id="errorTitle" data-i18n="errorReverseTitle">Reverse Prompt Failed</p>
+        <p class="error-msg" id="errorMsg"></p>
+        <details class="error-attempts" id="errorAttemptsBox" hidden>
+          <summary data-i18n="errorAttemptsSummary">View fetch fallback log</summary>
+          <ul id="errorAttemptsList"></ul>
+        </details>
+        <div class="error-actions">
+          <button type="button" class="dark-mini-btn" id="retryBtn" data-i18n="btnRetry">Retry</button>
+          <button type="button" class="outline-mini-btn" id="errorSettingsBtn" data-i18n="btnCheckSettings" hidden>Open Settings</button>
+        </div>
+      </section>
+
+      <!-- Output card: editable Prompt + readonly formatted JSON -->
+      <section class="output-card" id="outputCard" data-i18n-aria="outputCardAria" aria-label="Analysis Output" hidden>
+        <div class="tabs-bar" role="tablist" data-i18n-aria="tabsAria" aria-label="Output Format">
+          <div class="tabs-group">
+            <button type="button" role="tab" id="tabPrompt" aria-controls="panelPrompt" aria-selected="true" data-i18n="tabPrompt">Prompt</button>
+            <button type="button" role="tab" id="tabJson" tabindex="-1" aria-controls="panelJson" aria-selected="false" data-i18n="tabJson">Full JSON</button>
+          </div>
+          <button type="button" class="link-btn" id="resetEditBtn" data-i18n="btnResetEdit" hidden>Reset</button>
+        </div>
+
+        <div class="partial-notice" id="partialNotice" hidden></div>
+
+        <div class="output-body">
+          <div id="panelPrompt" role="tabpanel" aria-labelledby="tabPrompt">
+            <textarea id="promptEditor" spellcheck="false" data-i18n-aria="promptEditorAria" aria-label="Generation prompt (editable before copying)"></textarea>
+          </div>
+          <div id="panelJson" role="tabpanel" aria-labelledby="tabJson" hidden>
+            <p class="json-sync-note" id="jsonSyncNote" data-i18n="jsonSyncNote" hidden>Your edited prompt is synced into the JSON prompt field below (other fields remain unchanged).</p>
+            <pre id="jsonViewer"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible uncertain points -->
+      <details class="uncertain-box" id="uncertainBox" hidden>
+        <summary id="uncertainSummary" data-i18n="uncertainDefaultSummary">Uncertain details</summary>
+        <ul id="uncertainList"></ul>
+      </details>
+    </main>
+
+    <!-- Anchored footer -->
+    <footer class="footer">
+      <button type="button" class="copy-btn" id="copyBtn" disabled data-i18n="copyPrompt">Copy Prompt</button>
+      <p class="meta-line" id="metaLine" data-i18n="metaDefault">Up to 5 MP per image · Keeps latest record locally</p>
+    </footer>
+  </div>
+
+  <!-- Full-panel drag overlay -->
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true" hidden>
+    <div class="drop-overlay-box" data-i18n="dropOverlayText">Drop image to load and reverse-engineer</div>
+  </div>
+
+  <!-- Fullscreen lightbox for inspecting image details -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria="lightboxAria" aria-label="Zoomed image preview" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" data-i18n-aria="lightboxCloseAria" aria-label="Close zoom preview">✕</button>
+    <img id="lightboxImg" data-i18n-alt="lightboxImgAlt" alt="Enlarged preview">
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
