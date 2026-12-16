@@ -12,8 +12,9 @@
 </p>
 
 <p>
+  <a href="https://chromewebstore.google.com/detail/ogifglifjghgiijicchimefdmccoloai"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-Install-1a73e8?style=flat-square&logo=googlechrome&logoColor=white" alt="Install from Chrome Web Store" /></a>
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4d728f?style=flat-square" alt="Chrome Manifest V3" />
-  <img src="https://img.shields.io/badge/version-1.0.0-2c5270?style=flat-square" alt="Version 1.0.0" />
+  <a href="https://github.com/chnesama/prompt-lens-extension/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-2c5270?style=flat-square" alt="Version 1.0.0" /></a>
   <img src="https://img.shields.io/badge/dependencies-zero%20build-5c7c66?style=flat-square" alt="Zero Dependencies" />
   <a href="https://github.com/chnesama/prompt-lens-extension/actions/workflows/ci.yml"><img src="https://github.com/chnesama/prompt-lens-extension/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d6a63?style=flat-square" alt="MIT License" /></a>
@@ -46,17 +47,23 @@ Most "image-to-prompt" tools produce vague aesthetic descriptions that lose mate
 
 ---
 
-## Quick Start (Load Unpacked)
+## Quick Start
 
-No `npm install`, no bundler, and no build step required.
+### Option 1: Install from Chrome Web Store (Recommended)
 
-1. Clone or download this repository:
+Open **[Prompt Lens on Chrome Web Store](https://chromewebstore.google.com/detail/ogifglifjghgiijicchimefdmccoloai)** and click **Add to Chrome** for one-click installation and automatic updates (works in Chrome, Edge, and other Chromium browsers).
+
+### Option 2: Manual Install (Release ZIP or Load Unpacked)
+
+No `npm install`, no bundler, and no build step required. Download `prompt-lens-1.0.0.zip` from [Releases · Prompt Lens 1.0.0](https://github.com/chnesama/prompt-lens-extension/releases/latest) and unzip it, or clone from source:
+
+1. Clone this repository (or unzip the Release zip):
    ```bash
    git clone https://github.com/chnesama/prompt-lens-extension.git
    ```
 2. Open Chrome and navigate to `chrome://extensions/` (or `edge://extensions/` in Edge).
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the `extension/` folder inside this repository.
+4. Click **Load unpacked** and select the unzipped folder (or `extension/` inside this repository).
 5. Click the **Prompt Lens** icon in the toolbar to open the side panel, open **Settings**, add your Gemini / OpenAI / Relay API key, click **Test Connection**, and save.
 
 ### Ways to Analyze an Image
