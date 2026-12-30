@@ -14,7 +14,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/ogifglifjghgiijicchimefdmccoloai"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-%E7%AB%8B%E5%8D%B3%E5%AE%89%E8%A3%85-1a73e8?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome 应用商店安装" /></a>
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4d728f?style=flat-square" alt="Chrome Manifest V3" />
-  <a href="https://github.com/chnesama/prompt-lens-extension/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-2c5270?style=flat-square" alt="版本 1.0.0" /></a>
+  <a href="https://github.com/chnesama/prompt-lens-extension/releases/latest"><img src="https://img.shields.io/badge/version-1.1.0-2c5270?style=flat-square" alt="版本 1.1.0" /></a>
   <img src="https://img.shields.io/badge/%E9%9B%B6%E4%BE%9D%E8%B5%96-%E5%85%8D%E6%9E%84%E5%BB%BA%E7%9B%B4%E6%8E%A5%E5%8A%A0%E8%BD%BD-5c7c66?style=flat-square" alt="零依赖免构建" />
   <a href="https://github.com/chnesama/prompt-lens-extension/actions/workflows/ci.yml"><img src="https://github.com/chnesama/prompt-lens-extension/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d6a63?style=flat-square" alt="MIT 开源协议" /></a>
@@ -55,9 +55,9 @@
 
 ### 方式二：下载发布包或源码手动加载（无需构建）
 
-零 `npm` 依赖，无需编译打包，可直接从 [Releases · Prompt Lens 1.0.0](https://github.com/chnesama/prompt-lens-extension/releases/latest) 下载 `prompt-lens-1.0.0.zip` 解压，或克隆仓库加载：
+零 `npm` 依赖，无需编译打包，可直接从 [Releases · Prompt Lens 1.1.0](https://github.com/chnesama/prompt-lens-extension/releases/latest) 下载 `prompt-lens-1.1.0.zip` 解压，或克隆仓库加载：
 
-1. 克隆本仓库（或直接下载解压 Release 中的 `prompt-lens-1.0.0.zip`）：
+1. 克隆本仓库（或直接下载解压 Release 中的 `prompt-lens-1.1.0.zip`）：
    ```bash
    git clone https://github.com/chnesama/prompt-lens-extension.git
    ```
@@ -114,7 +114,7 @@
 cd extension
 npm run sync-prompts   # 将 ../反推指令/ 同步生成至 src/prompts/bundled.js
 npm test               # 运行全部零依赖单元测试与侧栏状态恢复测试
-npm run pack           # 打包干净的 Chrome 商店发布包 -> ../dist/prompt-lens-1.0.0.zip
+npm run pack           # 打包干净的 Chrome 商店发布包 -> ../dist/prompt-lens-1.1.0.zip
 ```
 
 ---
@@ -125,7 +125,7 @@ npm run pack           # 打包干净的 Chrome 商店发布包 -> ../dist/promp
 .
 ├── .github/workflows/ci.yml      # GitHub Actions 自动测试与打包验证
 ├── extension/                    # 可直接加载到 Chrome / Edge 的 MV3 扩展本体
-│   ├── manifest.json             # Manifest V3 配置（v1.0.0，default_locale: en）
+│   ├── manifest.json             # Manifest V3 配置（v1.1.0，default_locale: en）
 │   ├── _locales/                 # 浏览器多语言名称、简介与右键菜单文案
 │   ├── assets/                   # 四尺寸真透明邮票图标（16/32/48/128）与无缝背景纹样 bg-pattern.svg
 │   ├── src/

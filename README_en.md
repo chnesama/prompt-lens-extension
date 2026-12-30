@@ -14,7 +14,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/ogifglifjghgiijicchimefdmccoloai"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-Install-1a73e8?style=flat-square&logo=googlechrome&logoColor=white" alt="Install from Chrome Web Store" /></a>
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4d728f?style=flat-square" alt="Chrome Manifest V3" />
-  <a href="https://github.com/chnesama/prompt-lens-extension/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-2c5270?style=flat-square" alt="Version 1.0.0" /></a>
+  <a href="https://github.com/chnesama/prompt-lens-extension/releases/latest"><img src="https://img.shields.io/badge/version-1.1.0-2c5270?style=flat-square" alt="Version 1.1.0" /></a>
   <img src="https://img.shields.io/badge/dependencies-zero%20build-5c7c66?style=flat-square" alt="Zero Dependencies" />
   <a href="https://github.com/chnesama/prompt-lens-extension/actions/workflows/ci.yml"><img src="https://github.com/chnesama/prompt-lens-extension/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d6a63?style=flat-square" alt="MIT License" /></a>
@@ -55,7 +55,7 @@ Open **[Prompt Lens on Chrome Web Store](https://chromewebstore.google.com/detai
 
 ### Option 2: Manual Install (Release ZIP or Load Unpacked)
 
-No `npm install`, no bundler, and no build step required. Download `prompt-lens-1.0.0.zip` from [Releases · Prompt Lens 1.0.0](https://github.com/chnesama/prompt-lens-extension/releases/latest) and unzip it, or clone from source:
+No `npm install`, no bundler, and no build step required. Download `prompt-lens-1.1.0.zip` from [Releases · Prompt Lens 1.1.0](https://github.com/chnesama/prompt-lens-extension/releases/latest) and unzip it, or clone from source:
 
 1. Clone this repository (or unzip the Release zip):
    ```bash
@@ -114,7 +114,7 @@ After editing any file in `反推指令/`, sync it into the extension bundle and
 cd extension
 npm run sync-prompts   # Syncs ../反推指令/ -> src/prompts/bundled.js
 npm test               # Runs all zero-dependency unit & sidepanel restore tests
-npm run pack           # Builds a clean Chrome Web Store zip -> ../dist/prompt-lens-1.0.0.zip
+npm run pack           # Builds a clean Chrome Web Store zip -> ../dist/prompt-lens-1.1.0.zip
 ```
 
 ---
@@ -125,7 +125,7 @@ npm run pack           # Builds a clean Chrome Web Store zip -> ../dist/prompt-l
 .
 ├── .github/workflows/ci.yml      # GitHub Actions CI (unit tests + release zip check)
 ├── extension/                    # Load this folder directly as an unpacked Chrome MV3 extension
-│   ├── manifest.json             # MV3 manifest (v1.0.0, default_locale: en)
+│   ├── manifest.json             # MV3 manifest (v1.1.0, default_locale: en)
 │   ├── _locales/                 # Localized store names, descriptions, and context menu titles
 │   ├── assets/                   # Transparent RGBA icons (16/32/48/128) & seamless bg-pattern.svg
 │   ├── src/

@@ -282,11 +282,11 @@ test('computeTargetDimensions respects 5 MP ceiling without enlarging', async ()
   assert.equal(processed.nearestRatio, '1:1');
 });
 
-test('manifest v1.0.0 and Chrome _locales files are valid and complete', () => {
+test('manifest v1.1.0 and Chrome _locales files are valid and complete', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(extRoot, 'manifest.json'), 'utf8'));
   const pkg = JSON.parse(fs.readFileSync(path.join(extRoot, 'package.json'), 'utf8'));
-  assert.equal(manifest.version, '1.0.0');
-  assert.equal(pkg.version, '1.0.0');
+  assert.equal(manifest.version, '1.1.0');
+  assert.equal(pkg.version, '1.1.0');
   assert.equal(pkg.name, 'prompt-lens-extension');
   assert.equal(manifest.default_locale, 'en');
   assert.equal(manifest.content_scripts[0].run_at, 'document_idle');
